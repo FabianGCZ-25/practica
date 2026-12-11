@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclo Urbano - Gestion Accesible de Reciclaje</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#residente" class="brand">Ciclo Urbano</a>
+      <nav aria-label="Navegacion principal">
+        <a href="#residente">Solicitar recojo</a>
+        <a href="#estado-residente">Mis envios (<span id="residentEnviosCount">1</span>)</a>
+        <a href="#recolector">Recolectores</a>
+        <a href="#supervisor">Supervision (<span id="pendingCount">1</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="residente" class="panel" aria-labelledby="titulo-residente">
+      <h1 id="titulo-residente">Solicitud de recojo para residentes</h1>
+      <p class="subtitle">
+        Elige como prefieres registrar tu entrega de materiales separados en casa
+      </p>
+
+      <div class="mode-selector" role="group" aria-label="Elegir metodo de registro">
+        <button type="button" id="modeVoiceBtn" class="mode-btn active" aria-pressed="true">
+          Usar dictado por voz
+        </button>
+        <button type="button" id="modeManualBtn" class="mode-btn" aria-pressed="false">
+          Llenar formulario normal
+        </button>
+      </div>
+
+      <div id="voiceSection" class="voice-box" role="region" aria-label="Asistente de entrada por voz">
+        <p class="voice-guide">
+          Ideal si prefieres hablar en lugar de escribir en el teclado
+        </p>
+        <button type="button" id="voiceBtn" class="btn-voice">
+          Comenzar dictado por voz
+        </button>
+        <p id="voiceStatus" class="muted" role="status" aria-live="polite">
+          Presiona el boton y di tu nombre, direccion y material separado
+        </p>
+      </div>
+
+      <form id="residentForm" novalidate>
+        <div class="field">
+          <label for="nombreVecino">Nombre del vecino o familia</label>
+          <input
+            type="text"
+            id="nombreVecino"
+            name="nombreVecino"
+            aria-invalid="false"
+            aria-describedby="nombreError"
+            placeholder="Ej Maria Quispe"
+            required
+          >
+          <p id="nombreError" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="direccion">Direccion o punto vecinal</label>
+          <input
+            type="text"
+            id="direccion"
+            name="direccion"
+            aria-invalid="false"
+            aria-describedby="direccionError"
+            placeholder="Ej Av La Marina 420"
+            required
+          >
+          <p id="direccionError" class="error-text" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="material">Tipo de material separado en casa</label>
+          <select id="material" name="material">
+            <option value="Botellas plasticas limpias">Botellas plasticas limpias</option>
+            <option value="Carton y papel seco">Carton y papel seco</option>
+            <option value="Envases de vidrio">Envases de vidrio</option>
+            <option value="Aparatos electricos pequenos">Aparatos electricos pequenos</option>
+          </select>
+        </div>
+
+        <fieldset class="field fieldset-box">
+          <legend>Franja horaria de recojo</legend>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="franja" value="Manana 08:00 a 11:00" checked>
+              <span>Manana 08:00 a 11:00</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="franja" value="Tarde 02:00 a 05:00">
+              <span>Tarde 02:00 a 05:00</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submitPedidoBtn" class="btn-primary">
+          Enviar solicitud de recojo
+        </button>
+      </form>
+
+      <p id="residentFeedback" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="estado-residente" class="panel" aria-labelledby="titulo-estado-residente">
+      <h2 id="titulo-estado-residente">Estado de mis envios y constancias</h2>
+      <p class="subtitle">
+        Revisa el progreso de tu recojo programado y la constancia de entrega
+      </p>
+
+      <div class="impact-banner">
+        <span>Aporte vecinal acumulado: <strong id="impactKg">12</strong> kg recuperados</span>
+        <span class="muted">Cada entrega confirmada emite una constancia verificable</span>
+      </div>
+
+      <ul id="residentTrackingList" class="tracking-list">
+        <li data-order="Carlos Mendoza - Jr Ayacucho 115">
+          <div class="tracking-top">
+            <strong>Carton y papel seco</strong>
+            <span class="state-pill state-route">Unidad en camino</span>
+          </div>
+          <p class="tracking-detail">Direccion: Jr Ayacucho 115 - Manana 08:00 a 11:00</p>
+          <p class="tracking-receipt">Constancia: PENDIENTE DE ENTREGA EN PUERTA</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="recolector" class="panel panel-full" aria-labelledby="titulo-recolector">
+      <h2 id="titulo-recolector">Panel de recolector en campo y supervision</h2>
+      <p class="subtitle">
+        Registro tactil rapido de carga y control inteligente de capacidad del vehiculo
+      </p>
+
+      <div class="worker-grid">
+        <div>
+          <div class="capacity-card" aria-live="polite">
+            <div class="ai-header">
+              <span class="ai-tag">Asistente operativo IA</span>
+              <span id="capacityBadge" class="badge-ok">Capacidad optima</span>
+            </div>
+            <p class="capacity-main">
+              Carga utilizada: <strong id="cargaActual">45</strong> / 100 kg
+            </p>
+            <p id="alertaCapacidad" class="muted">
+              Motivo 55 kg libres permiten completar las paradas cercanas sin riesgo de sobrecarga
+            </p>
+            <button type="button" id="reassignBtn" class="btn-outline hidden">
+              Confirmar reasignacion a unidad de apoyo
+            </button>
+          </div>
+
+          <form id="workerForm" novalidate>
+            <div class="field">
+              <label for="materialCampo">Material recogido en parada</label>
+              <select id="materialCampo" name="materialCampo">
+                <option value="Plastico">Plastico</option>
+                <option value="Carton">Carton</option>
+                <option value="Vidrio">Vidrio</option>
+                <option value="Electricos">Electricos</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pesoCarga">Peso aproximado en kg</label>
+              <input
+                type="number"
+                id="pesoCarga"
+                name="pesoCarga"
+                value="15"
+                min="1"
+                max="80"
+                aria-invalid="false"
+                aria-describedby="pesoError"
+                required
+              >
+              <p id="pesoError" class="error-text" role="alert"></p>
+            </div>
+
+            <div class="field-actions">
+              <button type="submit" class="btn-secondary">Registrar carga en unidad</button>
+              <button type="button" id="absentBtn" class="btn-warning">Marcar domicilio ausente</button>
+            </div>
+          </form>
+
+          <p id="workerFeedback" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="supervisor" class="orders-box">
+          <h3>Supervision consolidada de pedidos activos</h3>
+          <ul id="ordersList">
+            <li data-order="Carlos Mendoza - Jr Ayacucho 115">
+              <div class="order-info">
+                <strong>Carlos Mendoza - Jr Ayacucho 115</strong>
+                <span>Carton y papel seco - Manana 08:00 a 11:00</span>
+              </div>
+              <div class="order-buttons">
+                <button type="button" class="btn-complete">Entregado</button>
+                <button type="button" class="btn-cancel">Cancelar</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
